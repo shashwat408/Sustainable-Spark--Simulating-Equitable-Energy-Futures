@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { LifeBuoy, LogOut, User as UserIcon } from 'lucide-react';
+import { Home } from 'lucide-react';
 
 export function Header() {
   const { user, logout, loading } = useAuth();
@@ -28,7 +29,11 @@ export function Header() {
             Sustainable Spark
           </span>
         </Link>
-        <div className="flex flex-1 items-center justify-end space-x-2">
+        <div className="flex-1" />
+        <div className="flex items-center space-x-2">
+          <Button variant="ghost" asChild>
+             <Link href="/"><Home className="h-5 w-5" /></Link>
+          </Button>
           {loading ? (
              <div className="h-8 w-20 animate-pulse rounded-md bg-muted" />
           ) : user ? (
@@ -67,21 +72,18 @@ export function Header() {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-              <ThemeToggle />
             </>
           ) : (
-            <>
-              <nav className="space-x-2">
-                <Button variant="ghost" asChild>
-                  <Link href="/login">Login</Link>
-                </Button>
-                <Button asChild>
-                  <Link href="/signup">Sign Up</Link>
-                </Button>
-              </nav>
-              <ThemeToggle />
-            </>
+            <nav className="space-x-2">
+              <Button variant="ghost" asChild>
+                <Link href="/login">Login</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/signup">Sign Up</Link>
+              </Button>
+            </nav>
           )}
+          <ThemeToggle />
         </div>
       </div>
     </header>

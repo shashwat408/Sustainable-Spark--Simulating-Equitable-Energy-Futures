@@ -30,14 +30,14 @@ export function Header() {
           </span>
         </Link>
         <div className="flex-1" />
-        <div className="flex items-center space-x-2">
-          <Button variant="ghost" asChild>
-             <Link href="/"><Home className="h-5 w-5" /></Link>
-          </Button>
-          {loading ? (
-             <div className="h-8 w-20 animate-pulse rounded-md bg-muted" />
+        <nav className="flex items-center space-x-2">
+        {loading ? (
+             <div className="h-8 w-8 animate-pulse rounded-md bg-muted" />
           ) : user ? (
             <>
+              <Button variant="ghost" asChild>
+                 <Link href="/"><Home className="h-5 w-5" /></Link>
+              </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="relative h-8 w-8 rounded-full">
@@ -74,17 +74,20 @@ export function Header() {
               </DropdownMenu>
             </>
           ) : (
-            <nav className="space-x-2">
+            <>
+              <Button variant="ghost" asChild>
+                 <Link href="/login"><Home className="h-5 w-5" /></Link>
+              </Button>
               <Button variant="ghost" asChild>
                 <Link href="/login">Login</Link>
               </Button>
               <Button asChild>
                 <Link href="/signup">Sign Up</Link>
               </Button>
-            </nav>
+            </>
           )}
           <ThemeToggle />
-        </div>
+        </nav>
       </div>
     </header>
   );

@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const cardAnimation = 'animate-in fade-in zoom-in-95 duration-500';
 
@@ -24,8 +25,25 @@ export type EnergyRequest = {
   reason: string;
 };
 
+function DashboardSkeleton() {
+  return (
+    <div className="container mx-auto p-4 md:p-8">
+       <div className="mb-8">
+        <Skeleton className="h-9 w-64 mb-2" />
+        <Skeleton className="h-5 w-80" />
+      </div>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <Skeleton className="h-80" />
+        <Skeleton className="h-80 lg:col-span-2" />
+        <Skeleton className="h-96 md:col-span-2 lg:col-span-3 xl:col-span-2" />
+        <Skeleton className="h-96 md:col-span-2 lg:col-span-3 xl:col-span-2" />
+      </div>
+    </div>
+  )
+}
+
 export default function DashboardPage() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const [isClient, setIsClient] = useState(false);
   const [requests, setRequests] = useState<EnergyRequest[]>(initialRequests);
 
@@ -45,8 +63,8 @@ export default function DashboardPage() {
     setRequests(prev => [newRequest, ...prev]);
   };
 
-  if (!isClient) {
-    return null; // or a loading skeleton
+  if (!isClient || loading) {
+    return <DashboardSkeleton />;
   }
 
   if (!user) {

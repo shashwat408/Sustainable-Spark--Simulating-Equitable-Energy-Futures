@@ -29,6 +29,8 @@ type ShareEnergyDialogProps = {
   onClose: () => void;
 };
 
+const KWH_TO_RUPEE_RATE = 8; // Assuming 1 kWh = ₹8
+
 export function ShareEnergyDialog({ neighbor, isOpen, onClose }: ShareEnergyDialogProps) {
   const [amount, setAmount] = useState(1);
   const { toast } = useToast();
@@ -40,6 +42,8 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose }: ShareEnergyDial
     });
     onClose();
   };
+
+  const amountInRupees = (amount * KWH_TO_RUPEE_RATE).toFixed(2);
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -75,6 +79,11 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose }: ShareEnergyDial
               min="0.1"
               step="0.1"
             />
+          </div>
+          <div className="text-right col-span-4 pr-[calc(25%-0.5rem)] -mt-2">
+            <p className="text-sm text-muted-foreground">
+                Equivalent to ₹{amountInRupees}
+            </p>
           </div>
         </div>
         <DialogFooter>

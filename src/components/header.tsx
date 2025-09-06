@@ -16,10 +16,17 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { LifeBuoy, LogOut, User as UserIcon, Home } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 export function Header() {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -32,8 +39,8 @@ export function Header() {
         </Link>
         <div className="flex-1" />
         <nav className="flex items-center space-x-2">
-        {loading ? (
-             <div className="h-8 w-8 animate-pulse rounded-md bg-muted" />
+        {!isClient || loading ? (
+             <div className="h-8 w-24 animate-pulse rounded-md bg-muted" />
           ) : user ? (
             <>
               <Button variant="ghost" onClick={() => router.push('/')}>

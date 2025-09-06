@@ -5,16 +5,17 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { HelpingHand } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import type { EnergyRequest } from "@/app/page";
 
-const requests = [
-  { id: 'req1', name: 'Maria Garcia', email: 'maria@example.com', amount: 1.0, reason: "Evening peak usage" },
-  { id: 'req2', name: 'Fatima Al-Fassi', email: 'fatima@example.com', amount: 0.8, reason: "Charging EV" },
-];
+type EnergyRequestsCardProps = {
+  requests: EnergyRequest[];
+};
 
-export default function EnergyRequestsCard() {
+export default function EnergyRequestsCard({ requests }: EnergyRequestsCardProps) {
     const { toast } = useToast();
 
     const handleFulfill = (name: string, amount: number) => {
+        // Here you would typically also remove the request from the list
         toast({
             title: "Request Fulfilled!",
             description: `You've sent ${amount} kWh to ${name}. Thank you for sharing!`,

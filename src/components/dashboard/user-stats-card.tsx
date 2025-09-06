@@ -11,7 +11,11 @@ const generated = 3.1;
 const consumed = 5.2;
 const balance = Math.round((generated - consumed) * 10) / 10;
 
-export default function UserStatsCard() {
+type UserStatsCardProps = {
+    onAddRequest: (amount: number, reason: string) => void;
+};
+
+export default function UserStatsCard({ onAddRequest }: UserStatsCardProps) {
     const [isRequestDialogOpen, setIsRequestDialogOpen] = useState(false);
     const balanceIsPositive = balance >= 0;
 
@@ -61,6 +65,7 @@ export default function UserStatsCard() {
                     isOpen={isRequestDialogOpen}
                     onClose={() => setIsRequestDialogOpen(false)}
                     deficit={balance}
+                    onAddRequest={onAddRequest}
                 />
             )}
         </>

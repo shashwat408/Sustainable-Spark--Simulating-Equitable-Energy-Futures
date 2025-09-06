@@ -11,13 +11,39 @@ import { ArrowRight } from 'lucide-react';
 
 const cardAnimation = 'animate-in fade-in zoom-in-95 duration-500';
 
+const initialRequests = [
+  { id: 'req1', name: 'Maria Garcia', email: 'maria@example.com', amount: 1.0, reason: "Evening peak usage" },
+  { id: 'req2', name: 'Fatima Al-Fassi', email: 'fatima@example.com', amount: 0.8, reason: "Charging EV" },
+];
+
+export type EnergyRequest = {
+  id: string;
+  name: string;
+  email: string;
+  amount: number;
+  reason: string;
+};
+
 export default function DashboardPage() {
   const { user } = useAuth();
   const [isClient, setIsClient] = useState(false);
+  const [requests, setRequests] = useState<EnergyRequest[]>(initialRequests);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  const addRequest = (amount: number, reason: string) => {
+    if (!user) return;
+    const newRequest: EnergyRequest = {
+      id: `req${Date.now()}`,
+      name: user.name,
+      email: user.email,
+      amount,
+      reason,
+    };
+    setRequests(prev => [newRequest, ...prev]);
+  };
 
   if (!isClient) {
     return null; // or a loading skeleton
@@ -52,7 +78,7 @@ export default function DashboardPage() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <div className={cardAnimation} style={{ animationDelay: '100ms' }}>
-          <UserStatsCard />
+          <UserStatsCard onAddRequest={addRequest} />
         </div>
         <div className={`${cardAnimation} lg:col-span-2`} style={{ animationDelay: '200ms' }}>
           <CommunityStatusCard />
@@ -61,7 +87,7 @@ export default function DashboardPage() {
           <NeighborListCard />
         </div>
         <div className={`${cardAnimation} md:col-span-2 lg:col-span-3 xl:col-span-2`} style={{ animationDelay: '400ms' }}>
-          <EnergyRequestsCard />
+          <EnergyRequestsCard requests={requests} />
         </div>
       </div>
     </div>

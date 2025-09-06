@@ -19,9 +19,10 @@ type RequestEnergyDialogProps = {
   deficit: number;
   isOpen: boolean;
   onClose: () => void;
+  onAddRequest: (amount: number, reason: string) => void;
 };
 
-export function RequestEnergyDialog({ deficit, isOpen, onClose }: RequestEnergyDialogProps) {
+export function RequestEnergyDialog({ deficit, isOpen, onClose, onAddRequest }: RequestEnergyDialogProps) {
   const [amount, setAmount] = useState('0.0');
   const [reason, setReason] = useState("");
   const { toast } = useToast();
@@ -34,7 +35,9 @@ export function RequestEnergyDialog({ deficit, isOpen, onClose }: RequestEnergyD
   }, [isOpen, deficit]);
 
   const handleRequest = () => {
-    if (parseFloat(amount) > 0) {
+    const numericAmount = parseFloat(amount);
+    if (numericAmount > 0) {
+      onAddRequest(numericAmount, reason);
       toast({
         title: "Energy Request Posted!",
         description: `Your request for ${amount} kWh is now visible to your neighbors.`,

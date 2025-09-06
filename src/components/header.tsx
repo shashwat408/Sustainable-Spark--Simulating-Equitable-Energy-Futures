@@ -15,12 +15,19 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { LifeBuoy, LogOut, User as UserIcon } from 'lucide-react';
-import { Home } from 'lucide-react';
+import { LifeBuoy, LogOut, User as UserIcon, Home, ArrowLeft } from 'lucide-react';
 
 export function Header() {
-  const { user, logout, loading } = useAuth();
+  const { user, loading } = useAuth();
   const router = useRouter();
+
+  const handleHomeClick = () => {
+    router.push('/');
+  };
+
+  const handleBackClick = () => {
+    router.push('/');
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -37,7 +44,7 @@ export function Header() {
              <div className="h-8 w-8 animate-pulse rounded-md bg-muted" />
           ) : user ? (
             <>
-              <Button variant="ghost" onClick={() => router.push('/')}>
+              <Button variant="ghost" onClick={handleHomeClick}>
                 <Home className="mr-2 h-4 w-4" />
                 Home
               </Button>
@@ -69,7 +76,7 @@ export function Header() {
                     <span>Support</span>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={logout}>
+                  <DropdownMenuItem onClick={() => router.push('/login')}>
                     <LogOut className="mr-2 h-4 w-4" />
                     <span>Log out</span>
                   </DropdownMenuItem>
@@ -78,7 +85,7 @@ export function Header() {
             </>
           ) : (
             <>
-              <Button variant="ghost" onClick={() => router.push('/')}>
+              <Button variant="ghost" onClick={handleHomeClick}>
                 <Home className="mr-2 h-4 w-4" />
                 Home
               </Button>
@@ -90,6 +97,10 @@ export function Header() {
               </Button>
             </>
           )}
+          <Button variant="ghost" size="icon" onClick={handleBackClick}>
+            <ArrowLeft className="h-4 w-4" />
+            <span className="sr-only">Go back</span>
+          </Button>
           <ThemeToggle />
         </nav>
       </div>

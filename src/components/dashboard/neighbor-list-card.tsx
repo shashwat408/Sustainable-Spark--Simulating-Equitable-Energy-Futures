@@ -9,10 +9,10 @@ import { Badge } from "@/components/ui/badge";
 import { ShareEnergyDialog } from "./share-energy-dialog";
 
 const initialNeighbors = [
-  { id: '2', name: 'Alex Johnson', email: 'alex@example.com', generated: 5.5, consumed: 3.0 },
-  { id: '3', name: 'Maria Garcia', email: 'maria@example.com', generated: 2.1, consumed: 3.3 },
-  { id: '4', name: 'Chen Wei', email: 'chen@example.com', generated: 4.2, consumed: 3.4 },
-  { id: '5', name: 'Fatima Al-Fassi', email: 'fatima@example.com', generated: 1.8, consumed: 2.3 },
+  { id: '2', name: 'Aarav Patel', email: 'aarav@example.com', generated: 5.5, consumed: 3.0 },
+  { id: '3', name: 'Isha Reddy', email: 'isha@example.com', generated: 2.1, consumed: 3.3 },
+  { id: '4', name: 'Kabir Kumar', email: 'kabir@example.com', generated: 4.2, consumed: 3.4 },
+  { id: '5', name: 'Diya Mehta', email: 'diya@example.com', generated: 1.8, consumed: 2.3 },
 ];
 
 type Neighbor = {

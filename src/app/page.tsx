@@ -13,14 +13,14 @@ import { Skeleton } from '@/components/ui/skeleton';
 const cardAnimation = 'animate-in fade-in zoom-in-95 duration-500';
 
 const initialRequests = [
-  { id: 'req1', name: 'Maria Garcia', email: 'maria@example.com', amount: 1.0, reason: "Evening peak usage" },
-  { id: 'req2', name: 'Fatima Al-Fassi', email: 'fatima@example.com', amount: 0.8, reason: "Charging EV" },
+  { id: 'req1', name: 'Rohan Joshi', email: 'rohan@example.com', amount: 1.0, reason: "Evening peak usage" },
+  { id: 'req2', name: 'Ananya Sharma', email: 'ananya@example.com', amount: 0.8, reason: "Charging EV" },
 ];
 
 const possibleRequests = [
-  { name: 'Chen Wei', email: 'chen@example.com', amount: 1.2, reason: 'Running AC unit' },
-  { name: 'Alex Johnson', email: 'alex@example.com', amount: 0.5, reason: 'Guest visiting' },
-  { name: 'Priya Sharma', email: 'priya@example.com', amount: 2.0, reason: 'Hosting a party' },
+  { name: 'Vikram Singh', email: 'vikram@example.com', amount: 1.2, reason: 'Running AC unit' },
+  { name: 'Saanvi Gupta', email: 'saanvi@example.com', amount: 0.5, reason: 'Guest visiting' },
+  { name: 'Aarav Patel', email: 'aarav@example.com', amount: 2.0, reason: 'Hosting a party' },
 ];
 
 export type EnergyRequest = {

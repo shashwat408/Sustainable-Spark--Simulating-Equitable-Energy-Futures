@@ -36,9 +36,6 @@ export default function DashboardPage() {
           <Button asChild size="lg">
             <Link href="/signup">Get Started <ArrowRight className="ml-2 h-5 w-5" /></Link>
           </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href="/login">Sign In</Link>
-          </Button>
         </div>
       </div>
     );

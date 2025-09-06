@@ -2,24 +2,21 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Users } from "lucide-react";
-import { Bar, BarChart as RechartsBarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
+import { Skeleton } from "../ui/skeleton";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
-const generateChartData = () => [
-  { name: "Mon", total: Math.floor(Math.random() * 20) + 10 },
-  { name: "Tue", total: Math.floor(Math.random() * 20) + 10 },
-  { name: "Wed", total: Math.floor(Math.random() * 20) + 10 },
-  { name: "Thu", total: Math.floor(Math.random() * 20) + 10 },
-  { name: "Fri", total: Math.floor(Math.random() * 20) + 10 },
-  { name: "Sat", total: Math.floor(Math.random() * 20) + 10 },
-  { name: "Sun", total: Math.floor(Math.random() * 20) + 10 },
-];
+const CommunityChart = dynamic(() => import("./community-chart"), {
+  ssr: false,
+  loading: () => <Skeleton className="h-[150px] w-full" />,
+});
+
 
 export default function CommunityStatusCard() {
-  const [data, setData] = useState<Array<{name: string, total: number}>>([]);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    setData(generateChartData());
+    setIsClient(true);
   }, []);
 
   return (
@@ -32,21 +29,7 @@ export default function CommunityStatusCard() {
         <CardDescription>Energy sharing activity this week (in kWh)</CardDescription>
       </CardHeader>
       <CardContent className="pl-2">
-        <ResponsiveContainer width="100%" height={150}>
-            <RechartsBarChart data={data}>
-                <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value}`} />
-                <Tooltip
-                    contentStyle={{
-                        backgroundColor: 'hsl(var(--background))',
-                        border: '1px solid hsl(var(--border))',
-                        borderRadius: 'var(--radius)',
-                    }}
-                    cursor={{ fill: 'hsl(var(--muted))' }}
-                />
-                <Bar dataKey="total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-            </RechartsBarChart>
-        </ResponsiveContainer>
+        {isClient ? <CommunityChart /> : <Skeleton className="h-[150px] w-full" />}
         <div className="flex justify-around mt-4 text-center">
             <div>
                 <p className="text-xs text-muted-foreground">Grid Status</p>

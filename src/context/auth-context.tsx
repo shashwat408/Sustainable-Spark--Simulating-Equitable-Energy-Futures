@@ -9,6 +9,8 @@ type User = {
   id: string;
   name: string;
   email: string;
+  totalEnergyShared?: number;
+  totalEarnings?: number;
 };
 
 type AuthContextType = {
@@ -17,6 +19,7 @@ type AuthContextType = {
   signup: (name: string, email: string) => void;
   logout: () => void;
   updateUser: (name: string) => void;
+  recordEnergyShare: (amount: number, earnings: number) => void;
   loading: boolean;
 };
 
@@ -95,7 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     
-    const newUser: User = { id: Date.now().toString(), name, email };
+    const newUser: User = { id: Date.now().toString(), name, email, totalEnergyShared: 0, totalEarnings: 0 };
     const updatedUsers = [...registeredUsers, newUser];
     setRegisteredUsers(updatedUsers);
 
@@ -134,9 +137,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const recordEnergyShare = (amount: number, earnings: number) => {
+    if (!user) return;
+
+    const updatedUser: User = {
+      ...user,
+      totalEnergyShared: (user.totalEnergyShared || 0) + amount,
+      totalEarnings: (user.totalEarnings || 0) + earnings,
+    };
+    setUser(updatedUser);
+    localStorage.setItem('sustainable-spark-user', JSON.stringify(updatedUser));
+
+    const registeredUsers = getRegisteredUsers();
+    const userIndex = registeredUsers.findIndex(u => u.id === user.id);
+    if (userIndex !== -1) {
+      registeredUsers[userIndex] = updatedUser;
+      setRegisteredUsers(registeredUsers);
+    }
+  };
 
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout, updateUser, loading }}>
+    <AuthContext.Provider value={{ user, login, signup, logout, updateUser, recordEnergyShare, loading }}>
       {children}
     </AuthContext.Provider>
   );

@@ -36,7 +36,7 @@ const KWH_TO_RUPEE_RATE = 8; // Assuming 1 kWh = ₹8
 
 export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance }: ShareEnergyDialogProps) {
   const [amount, setAmount] = useState(1);
-  const { user } = useAuth();
+  const { user, recordEnergyShare } = useAuth();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -44,6 +44,8 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance }: Sh
       setAmount(1);
     }
   }, [isOpen]);
+
+  const amountInRupees = amount * KWH_TO_RUPEE_RATE;
 
   const handleShare = () => {
     if (amount <= 0) {
@@ -63,14 +65,14 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance }: Sh
       return;
     }
 
+    recordEnergyShare(amount, amountInRupees);
+
     toast({
       title: "Energy Shared!",
       description: `You've successfully sent ${amount} kWh to ${neighbor.name}.`,
     });
     onClose();
   };
-
-  const amountInRupees = (amount * KWH_TO_RUPEE_RATE).toFixed(2);
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -112,7 +114,7 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance }: Sh
           </div>
           <div className="text-right col-span-4 pr-1 -mt-2">
             <p className="text-sm text-muted-foreground flex items-center justify-end">
-                You will earn: <IndianRupee className="h-4 w-4 mx-1"/> {amountInRupees}
+                You will earn: <IndianRupee className="h-4 w-4 mx-1"/> {amountInRupees.toFixed(2)}
             </p>
           </div>
         </div>

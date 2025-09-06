@@ -3,6 +3,7 @@ import './globals.css';
 import { Providers } from '@/components/providers';
 import { Header } from '@/components/header';
 import { Toaster } from "@/components/ui/toaster";
+import { Footer } from '@/components/footer';
 
 export const metadata: Metadata = {
   title: 'Sustainable Spark',
@@ -28,6 +29,7 @@ export default function RootLayout({
             {children}
           </main>
           <Toaster />
+          <Footer />
         </Providers>
       </body>
     </html>

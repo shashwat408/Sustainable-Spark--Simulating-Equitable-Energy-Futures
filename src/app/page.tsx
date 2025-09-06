@@ -1,3 +1,4 @@
+
 'use client';
 import { useAuth } from '@/hooks/use-auth';
 import UserStatsCard from '@/components/dashboard/user-stats-card';
@@ -49,7 +50,7 @@ function DashboardSkeleton() {
 }
 
 export default function DashboardPage() {
-  const { user, loading } = useAuth();
+  const { user, loading, recordRequestMade, recordRequestFulfilled } = useAuth();
   const [isClient, setIsClient] = useState(false);
   const [requests, setRequests] = useState<EnergyRequest[]>(initialRequests);
 
@@ -104,10 +105,12 @@ export default function DashboardPage() {
       reason,
     };
     setRequests(prev => [newRequest, ...prev]);
+    recordRequestMade();
   };
 
   const fulfillRequest = (requestId: string) => {
     setRequests(prev => prev.filter(req => req.id !== requestId));
+    recordRequestFulfilled();
   }
 
   if (!isClient || loading) {

@@ -11,6 +11,8 @@ type User = {
   email: string;
   totalEnergyShared?: number;
   totalEarnings?: number;
+  requestsMade?: number;
+  requestsFulfilled?: number;
 };
 
 type AuthContextType = {
@@ -20,6 +22,8 @@ type AuthContextType = {
   logout: () => void;
   updateUser: (name: string) => void;
   recordEnergyShare: (amount: number, earnings: number) => void;
+  recordRequestMade: () => void;
+  recordRequestFulfilled: () => void;
   loading: boolean;
 };
 
@@ -98,7 +102,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     
-    const newUser: User = { id: Date.now().toString(), name, email, totalEnergyShared: 0, totalEarnings: 0 };
+    const newUser: User = { 
+      id: Date.now().toString(), 
+      name, 
+      email, 
+      totalEnergyShared: 0, 
+      totalEarnings: 0,
+      requestsMade: 0,
+      requestsFulfilled: 0,
+    };
     const updatedUsers = [...registeredUsers, newUser];
     setRegisteredUsers(updatedUsers);
 
@@ -156,8 +168,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const recordRequestMade = () => {
+    if (!user) return;
+    const updatedUser: User = { ...user, requestsMade: (user.requestsMade || 0) + 1 };
+    setUser(updatedUser);
+    localStorage.setItem('sustainable-spark-user', JSON.stringify(updatedUser));
+    const registeredUsers = getRegisteredUsers();
+    const userIndex = registeredUsers.findIndex(u => u.id === user.id);
+    if (userIndex !== -1) {
+      registeredUsers[userIndex] = updatedUser;
+      setRegisteredUsers(registeredUsers);
+    }
+  };
+
+  const recordRequestFulfilled = () => {
+    if (!user) return;
+    const updatedUser: User = { ...user, requestsFulfilled: (user.requestsFulfilled || 0) + 1 };
+    setUser(updatedUser);
+    localStorage.setItem('sustainable-spark-user', JSON.stringify(updatedUser));
+    const registeredUsers = getRegisteredUsers();
+    const userIndex = registeredUsers.findIndex(u => u.id === user.id);
+    if (userIndex !== -1) {
+      registeredUsers[userIndex] = updatedUser;
+      setRegisteredUsers(registeredUsers);
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout, updateUser, recordEnergyShare, loading }}>
+    <AuthContext.Provider value={{ user, login, signup, logout, updateUser, recordEnergyShare, recordRequestMade, recordRequestFulfilled, loading }}>
       {children}
     </AuthContext.Provider>
   );

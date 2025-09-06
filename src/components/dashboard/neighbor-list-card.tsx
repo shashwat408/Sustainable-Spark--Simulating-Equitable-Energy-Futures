@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -7,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { ShareEnergyDialog } from "./share-energy-dialog";
+import { useAuth } from '@/hooks/use-auth';
 
 const initialNeighbors = [
   { id: '2', name: 'Aarav Patel', email: 'aarav@example.com', generated: 5.5, consumed: 3.0 },
@@ -23,9 +25,15 @@ type Neighbor = {
   consumed: number;
 };
 
+// Mock user's stats for calculating surplus
+const userGenerated = 3.1;
+const userConsumed = 1.0;
+
+
 export default function NeighborListCard() {
   const [neighbors, setNeighbors] = useState<Neighbor[]>(initialNeighbors);
   const [selectedNeighbor, setSelectedNeighbor] = useState<Neighbor | null>(null);
+  const [userBalance, setUserBalance] = useState(userGenerated - userConsumed);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -36,6 +44,8 @@ export default function NeighborListCard() {
           consumed: neighbor.consumed + Math.random() * 0.15,
         }))
       );
+      // Also update user balance for demonstration
+      setUserBalance(prev => prev + Math.random() * 0.1 - 0.05);
     }, 3000); // Update every 3 seconds
 
     return () => clearInterval(interval);
@@ -90,7 +100,7 @@ export default function NeighborListCard() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button size="sm" onClick={() => setSelectedNeighbor(neighbor)}>Share Energy</Button>
+                      <Button size="sm" onClick={() => setSelectedNeighbor(neighbor)} disabled={userBalance <= 0}>Share Energy</Button>
                     </TableCell>
                   </TableRow>
                 )
@@ -104,6 +114,7 @@ export default function NeighborListCard() {
           neighbor={getNeighborWithBalance(selectedNeighbor)}
           isOpen={!!selectedNeighbor}
           onClose={() => setSelectedNeighbor(null)}
+          userBalance={userBalance}
         />
       )}
     </>

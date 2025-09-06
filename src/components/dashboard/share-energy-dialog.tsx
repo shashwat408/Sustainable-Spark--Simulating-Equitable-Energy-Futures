@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -11,9 +12,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, IndianRupee } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 
 type Neighbor = {
   id: string;
@@ -27,15 +29,40 @@ type ShareEnergyDialogProps = {
   neighbor: Neighbor;
   isOpen: boolean;
   onClose: () => void;
+  userBalance: number;
 };
 
 const KWH_TO_RUPEE_RATE = 8; // Assuming 1 kWh = ₹8
 
-export function ShareEnergyDialog({ neighbor, isOpen, onClose }: ShareEnergyDialogProps) {
+export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance }: ShareEnergyDialogProps) {
   const [amount, setAmount] = useState(1);
+  const { user } = useAuth();
   const { toast } = useToast();
 
+  useEffect(() => {
+    if (isOpen) {
+      setAmount(1);
+    }
+  }, [isOpen]);
+
   const handleShare = () => {
+    if (amount <= 0) {
+      toast({
+        variant: "destructive",
+        title: "Invalid Amount",
+        description: "Please enter an amount greater than zero to share.",
+      });
+      return;
+    }
+    if (amount > userBalance) {
+      toast({
+        variant: "destructive",
+        title: "Insufficient Surplus",
+        description: `You only have ${userBalance.toFixed(1)} kWh of surplus energy to share.`,
+      });
+      return;
+    }
+
     toast({
       title: "Energy Shared!",
       description: `You've successfully sent ${amount} kWh to ${neighbor.name}.`,
@@ -51,19 +78,21 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose }: ShareEnergyDial
         <DialogHeader>
           <DialogTitle>Share Energy with {neighbor.name}</DialogTitle>
           <DialogDescription>
-            You have a surplus of energy. Enter the amount you'd like to share.
+            You have a surplus of {userBalance.toFixed(1)} kWh. Enter the amount you'd like to share.
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="flex items-center justify-center gap-4">
             <div className="text-center">
-                <p className="font-bold text-lg">You</p>
-                <p className="text-sm text-muted-foreground">Surplus: 2.1 kWh</p>
+                <p className="font-bold text-lg">{user?.name || 'You'}</p>
+                <p className="text-sm text-primary">Surplus: {userBalance.toFixed(1)} kWh</p>
             </div>
             <ArrowRight className="h-6 w-6 text-primary"/>
             <div className="text-center">
                 <p className="font-bold text-lg">{neighbor.name}</p>
-                <p className="text-sm text-muted-foreground">Balance: {neighbor.balance.toFixed(1)} kWh</p>
+                <p className={`text-sm ${neighbor.status === 'Surplus' ? 'text-primary' : 'text-destructive'}`}>
+                  Balance: {neighbor.balance.toFixed(1)} kWh
+                </p>
             </div>
           </div>
           <div className="grid grid-cols-4 items-center gap-4">
@@ -78,11 +107,12 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose }: ShareEnergyDial
               className="col-span-3"
               min="0.1"
               step="0.1"
+              max={userBalance.toFixed(1)}
             />
           </div>
-          <div className="text-right col-span-4 pr-[calc(25%-0.5rem)] -mt-2">
-            <p className="text-sm text-muted-foreground">
-                Equivalent to ₹{amountInRupees}
+          <div className="text-right col-span-4 pr-1 -mt-2">
+            <p className="text-sm text-muted-foreground flex items-center justify-end">
+                You will earn: <IndianRupee className="h-4 w-4 mx-1"/> {amountInRupees}
             </p>
           </div>
         </div>

@@ -15,7 +15,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { LifeBuoy, LogOut, User as UserIcon, ArrowLeft } from 'lucide-react';
+import { LifeBuoy, LogOut, User as UserIcon } from 'lucide-react';
 import { Home } from 'lucide-react';
 
 export function Header() {
@@ -33,16 +33,13 @@ export function Header() {
         </Link>
         <div className="flex-1" />
         <nav className="flex items-center space-x-2">
-        <Button variant="ghost" size="icon" onClick={() => router.push('/')}>
-          <ArrowLeft className="h-5 w-5" />
-          <span className="sr-only">Go back</span>
-        </Button>
         {loading ? (
              <div className="h-8 w-8 animate-pulse rounded-md bg-muted" />
           ) : user ? (
             <>
-              <Button variant="ghost" asChild>
-                 <Link href="/"><Home className="h-5 w-5" /></Link>
+              <Button variant="ghost" onClick={() => router.push('/')}>
+                <Home className="mr-2 h-4 w-4" />
+                Home
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -81,8 +78,9 @@ export function Header() {
             </>
           ) : (
             <>
-              <Button variant="ghost" asChild>
-                 <Link href="/login"><Home className="h-5 w-5" /></Link>
+              <Button variant="ghost" onClick={() => router.push('/')}>
+                <Home className="mr-2 h-4 w-4" />
+                Home
               </Button>
               <Button variant="ghost" asChild>
                 <Link href="/login">Login</Link>

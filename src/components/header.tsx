@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from './ui/button';
 import { ThemeToggle } from './theme-toggle';
 import { Logo } from './icons';
@@ -14,11 +15,12 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { LifeBuoy, LogOut, User as UserIcon } from 'lucide-react';
+import { LifeBuoy, LogOut, User as UserIcon, ArrowLeft } from 'lucide-react';
 import { Home } from 'lucide-react';
 
 export function Header() {
   const { user, logout, loading } = useAuth();
+  const router = useRouter();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -31,6 +33,10 @@ export function Header() {
         </Link>
         <div className="flex-1" />
         <nav className="flex items-center space-x-2">
+        <Button variant="ghost" size="icon" onClick={() => router.back()}>
+          <ArrowLeft className="h-5 w-5" />
+          <span className="sr-only">Go back</span>
+        </Button>
         {loading ? (
              <div className="h-8 w-8 animate-pulse rounded-md bg-muted" />
           ) : user ? (

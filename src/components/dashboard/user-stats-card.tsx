@@ -1,10 +1,17 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Zap, ArrowDownCircle, ArrowUpCircle, BatteryCharging, ShieldQuestion } from "lucide-react";
+import { Zap, ArrowDownCircle, ArrowUpCircle, BatteryCharging, ShieldQuestion, LineChart } from "lucide-react";
 import { Button } from "../ui/button";
 import { useState, useEffect } from "react";
 import { RequestEnergyDialog } from "./request-energy-dialog";
+import dynamic from "next/dynamic";
+import { Skeleton } from "../ui/skeleton";
+
+const UserEnergyChart = dynamic(() => import("./user-energy-chart"), {
+    ssr: false,
+    loading: () => <Skeleton className="h-[100px] w-full" />,
+});
 
 const initialGenerated = 3.1;
 const consumed = 5.2;
@@ -16,6 +23,11 @@ type UserStatsCardProps = {
 export default function UserStatsCard({ onAddRequest }: UserStatsCardProps) {
     const [isRequestDialogOpen, setIsRequestDialogOpen] = useState(false);
     const [generated, setGenerated] = useState(initialGenerated);
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+      setIsClient(true);
+    }, []);
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -60,6 +72,13 @@ export default function UserStatsCard({ onAddRequest }: UserStatsCardProps) {
                                 </p>
                             </div>
                         </div>
+                    </div>
+                     <div className="mt-4">
+                        <div className="flex items-center text-sm text-muted-foreground mb-2">
+                            <LineChart className="h-4 w-4 mr-2" />
+                            <span>Generation History (Last 30 mins)</span>
+                        </div>
+                        {isClient ? <UserEnergyChart lastValue={generated} /> : <Skeleton className="h-[100px] w-full" />}
                     </div>
                     {!balanceIsPositive && (
                         <Button className="w-full mt-6" onClick={() => setIsRequestDialogOpen(true)}>

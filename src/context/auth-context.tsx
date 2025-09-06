@@ -16,6 +16,7 @@ type AuthContextType = {
   login: (email: string) => void;
   signup: (name: string, email: string) => void;
   logout: () => void;
+  updateUser: (name: string) => void;
   loading: boolean;
 };
 
@@ -117,8 +118,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
   };
 
+  const updateUser = (name: string) => {
+    if (!user) return;
+
+    const updatedUser = { ...user, name };
+    setUser(updatedUser);
+    localStorage.setItem('sustainable-spark-user', JSON.stringify(updatedUser));
+
+    // Update the user in the registered users list as well
+    const registeredUsers = getRegisteredUsers();
+    const userIndex = registeredUsers.findIndex(u => u.id === user.id);
+    if (userIndex !== -1) {
+      registeredUsers[userIndex] = updatedUser;
+      setRegisteredUsers(registeredUsers);
+    }
+  };
+
+
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout, loading }}>
+    <AuthContext.Provider value={{ user, login, signup, logout, updateUser, loading }}>
       {children}
     </AuthContext.Provider>
   );

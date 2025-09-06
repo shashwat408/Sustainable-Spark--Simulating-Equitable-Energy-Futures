@@ -17,7 +17,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { LifeBuoy, LogOut, User as UserIcon, Home } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
+import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 
 export function Header() {
   const { user, loading, logout } = useAuth();
@@ -29,9 +29,32 @@ export function Header() {
   }, []);
 
 
+  const handleProfileClick = () => {
+    router.push('/profile');
+  };
+
+  if (!isClient || loading) {
+    return (
+        <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+            <div className="container flex h-16 items-center">
+                 <Link href="/" className="mr-6 flex items-center space-x-2">
+                    <Logo className="h-6 w-6 text-primary" />
+                    <span className="font-bold hidden sm:inline-block">
+                        Sustainable Spark
+                    </span>
+                </Link>
+                <div className="flex-1" />
+                <nav className="flex items-center space-x-2">
+                    <div className="h-8 w-8 animate-pulse rounded-full bg-muted" />
+                    <ThemeToggle />
+                </nav>
+            </div>
+        </header>
+    );
+  }
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <TooltipProvider>
       <div className="container flex h-16 items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <Logo className="h-6 w-6 text-primary" />
@@ -41,14 +64,12 @@ export function Header() {
         </Link>
         <div className="flex-1" />
         <nav className="flex items-center space-x-2">
-        {!isClient || loading ? (
-             <div className="h-8 w-24 animate-pulse rounded-md bg-muted" />
-          ) : user ? (
+        {user ? (
             <>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="ghost" onClick={() => router.push('/')}>
-                    <Home className="h-4 w-4" />
+                  <Button variant="ghost" size="icon" onClick={() => router.push('/')}>
+                    <Home className="h-5 w-5" />
                     <span className="sr-only">Home</span>
                   </Button>
                 </TooltipTrigger>
@@ -82,7 +103,7 @@ export function Header() {
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem>
+                  <DropdownMenuItem onClick={handleProfileClick}>
                     <UserIcon className="mr-2 h-4 w-4" />
                     <span>Profile</span>
                   </DropdownMenuItem>
@@ -102,8 +123,8 @@ export function Header() {
             <>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="ghost" onClick={() => router.push('/')}>
-                    <Home className="h-4 w-4" />
+                  <Button variant="ghost" size="icon" onClick={() => router.push('/')}>
+                    <Home className="h-5 w-5" />
                      <span className="sr-only">Home</span>
                   </Button>
                 </TooltipTrigger>
@@ -122,7 +143,6 @@ export function Header() {
           <ThemeToggle />
         </nav>
       </div>
-      </TooltipProvider>
     </header>
   );
 }

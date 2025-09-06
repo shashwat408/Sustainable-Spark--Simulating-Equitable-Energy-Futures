@@ -3,12 +3,15 @@
 import type { ReactNode } from 'react';
 import { ThemeProvider } from './theme-provider';
 import { AuthProvider } from '@/context/auth-context';
+import { TooltipProvider } from './ui/tooltip';
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <AuthProvider>
-        {children}
+        <TooltipProvider>
+          {children}
+        </TooltipProvider>
       </AuthProvider>
     </ThemeProvider>
   );

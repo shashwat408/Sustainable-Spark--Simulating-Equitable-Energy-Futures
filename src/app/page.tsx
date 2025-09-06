@@ -17,6 +17,12 @@ const initialRequests = [
   { id: 'req2', name: 'Fatima Al-Fassi', email: 'fatima@example.com', amount: 0.8, reason: "Charging EV" },
 ];
 
+const possibleRequests = [
+  { name: 'Chen Wei', email: 'chen@example.com', amount: 1.2, reason: 'Running AC unit' },
+  { name: 'Alex Johnson', email: 'alex@example.com', amount: 0.5, reason: 'Guest visiting' },
+  { name: 'Priya Sharma', email: 'priya@example.com', amount: 2.0, reason: 'Hosting a party' },
+];
+
 export type EnergyRequest = {
   id: string;
   name: string;
@@ -51,6 +57,43 @@ export default function DashboardPage() {
     setIsClient(true);
   }, []);
 
+  useEffect(() => {
+    if (!isClient) return;
+
+    // Simulate new requests arriving
+    const addRequestInterval = setInterval(() => {
+      setRequests(currentRequests => {
+        if (currentRequests.length >= 5) return currentRequests; // Don't let the list grow too large
+        const randomRequest = possibleRequests[Math.floor(Math.random() * possibleRequests.length)];
+        const newRequest: EnergyRequest = {
+          ...randomRequest,
+          id: `req${Date.now()}`,
+          amount: Math.round((Math.random() * 1.5 + 0.5) * 10) / 10, // Random amount between 0.5 and 2.0
+        };
+        return [newRequest, ...currentRequests];
+      });
+    }, 12000); // Add a new request every 12 seconds
+
+    // Simulate requests being fulfilled by others
+    const fulfillRequestInterval = setInterval(() => {
+      setRequests(currentRequests => {
+        if (currentRequests.length > 2) {
+          // Remove a random request (but not the newest one)
+          const indexToRemove = Math.floor(Math.random() * (currentRequests.length - 1)) + 1;
+          const newRequests = [...currentRequests];
+          newRequests.splice(indexToRemove, 1);
+          return newRequests;
+        }
+        return currentRequests;
+      });
+    }, 18000); // Fulfill a request every 18 seconds
+
+    return () => {
+      clearInterval(addRequestInterval);
+      clearInterval(fulfillRequestInterval);
+    };
+  }, [isClient]);
+
   const addRequest = (amount: number, reason: string) => {
     if (!user) return;
     const newRequest: EnergyRequest = {
@@ -62,6 +105,10 @@ export default function DashboardPage() {
     };
     setRequests(prev => [newRequest, ...prev]);
   };
+
+  const fulfillRequest = (requestId: string) => {
+    setRequests(prev => prev.filter(req => req.id !== requestId));
+  }
 
   if (!isClient || loading) {
     return <DashboardSkeleton />;
@@ -105,7 +152,7 @@ export default function DashboardPage() {
           <NeighborListCard />
         </div>
         <div className={`${cardAnimation} md:col-span-2 lg:col-span-3 xl:col-span-2`} style={{ animationDelay: '400ms' }}>
-          <EnergyRequestsCard requests={requests} />
+          <EnergyRequestsCard requests={requests} onFulfillRequest={fulfillRequest} />
         </div>
       </div>
     </div>

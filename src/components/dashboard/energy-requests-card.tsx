@@ -9,16 +9,17 @@ import type { EnergyRequest } from "@/app/page";
 
 type EnergyRequestsCardProps = {
   requests: EnergyRequest[];
+  onFulfillRequest: (requestId: string) => void;
 };
 
-export default function EnergyRequestsCard({ requests }: EnergyRequestsCardProps) {
+export default function EnergyRequestsCard({ requests, onFulfillRequest }: EnergyRequestsCardProps) {
     const { toast } = useToast();
 
-    const handleFulfill = (name: string, amount: number) => {
-        // Here you would typically also remove the request from the list
+    const handleFulfill = (request: EnergyRequest) => {
+        onFulfillRequest(request.id);
         toast({
             title: "Request Fulfilled!",
-            description: `You've sent ${amount} kWh to ${name}. Thank you for sharing!`,
+            description: `You've sent ${request.amount} kWh to ${request.name}. Thank you for sharing!`,
         });
     }
 
@@ -42,7 +43,7 @@ export default function EnergyRequestsCard({ requests }: EnergyRequestsCardProps
                   <p className="text-xs text-muted-foreground">{request.reason}</p>
                 </div>
               </div>
-              <Button size="sm" variant="outline" onClick={() => handleFulfill(request.name, request.amount)}>
+              <Button size="sm" variant="outline" onClick={() => handleFulfill(request)}>
                 <HelpingHand className="mr-2 h-4 w-4"/> Fulfill
               </Button>
             </li>

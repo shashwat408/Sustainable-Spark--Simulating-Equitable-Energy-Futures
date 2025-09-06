@@ -3,13 +3,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Zap, ArrowDownCircle, ArrowUpCircle, BatteryCharging, ShieldQuestion } from "lucide-react";
 import { Button } from "../ui/button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { RequestEnergyDialog } from "./request-energy-dialog";
 
-// Example user stats to demonstrate a deficit
-const generated = 3.1;
+const initialGenerated = 3.1;
 const consumed = 5.2;
-const balance = Math.round((generated - consumed) * 10) / 10;
 
 type UserStatsCardProps = {
     onAddRequest: (amount: number, reason: string) => void;
@@ -17,6 +15,17 @@ type UserStatsCardProps = {
 
 export default function UserStatsCard({ onAddRequest }: UserStatsCardProps) {
     const [isRequestDialogOpen, setIsRequestDialogOpen] = useState(false);
+    const [generated, setGenerated] = useState(initialGenerated);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setGenerated(prevGenerated => prevGenerated + 0.1);
+        }, 3000); // Increase every 3 seconds
+
+        return () => clearInterval(interval);
+    }, []);
+
+    const balance = Math.round((generated - consumed) * 10) / 10;
     const balanceIsPositive = balance >= 0;
 
     return (

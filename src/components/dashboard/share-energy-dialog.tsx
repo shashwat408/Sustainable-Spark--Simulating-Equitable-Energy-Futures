@@ -63,7 +63,7 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose }: ShareEnergyDial
             <ArrowRight className="h-6 w-6 text-primary"/>
             <div className="text-center">
                 <p className="font-bold text-lg">{neighbor.name}</p>
-                <p className="text-sm text-muted-foreground">Deficit: {neighbor.balance} kWh</p>
+                <p className="text-sm text-muted-foreground">Balance: {neighbor.balance.toFixed(1)} kWh</p>
             </div>
           </div>
           <div className="grid grid-cols-4 items-center gap-4">

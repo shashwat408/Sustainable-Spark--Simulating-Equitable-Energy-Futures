@@ -12,8 +12,11 @@ const CommunityChart = dynamic(() => import("./community-chart"), {
   loading: () => <Skeleton className="h-[150px] w-full" />,
 });
 
+type CommunityStatusCardProps = {
+  totalShared: number;
+};
 
-export default function CommunityStatusCard() {
+export default function CommunityStatusCard({ totalShared }: CommunityStatusCardProps) {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -38,7 +41,7 @@ export default function CommunityStatusCard() {
             </div>
             <div>
                 <p className="text-xs text-muted-foreground">Total Shared Today</p>
-                <p className="font-bold">120 kWh</p>
+                <p className="font-bold">{totalShared.toFixed(1)} kWh</p>
             </div>
         </div>
       </CardContent>

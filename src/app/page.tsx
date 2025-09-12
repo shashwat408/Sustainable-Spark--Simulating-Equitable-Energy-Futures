@@ -60,6 +60,7 @@ export default function DashboardPage() {
   const [requests, setRequests] = useState<EnergyRequest[]>(initialRequests);
   const [generated, setGenerated] = useState(initialGenerated);
   const [consumed, setConsumed] = useState(initialConsumed);
+  const [communityShared, setCommunityShared] = useState(120);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -89,6 +90,8 @@ export default function DashboardPage() {
         if (currentRequests.length > 2) {
           // Remove a random request (but not the newest one)
           const indexToRemove = Math.floor(Math.random() * (currentRequests.length - 1)) + 1;
+          const fulfilledRequest = currentRequests[indexToRemove];
+          setCommunityShared(prev => prev + fulfilledRequest.amount);
           const newRequests = [...currentRequests];
           newRequests.splice(indexToRemove, 1);
           return newRequests;
@@ -135,6 +138,7 @@ export default function DashboardPage() {
     }
     setRequests(prev => prev.filter(req => req.id !== request.id));
     setConsumed(prev => prev + request.amount);
+    setCommunityShared(prev => prev + request.amount);
     recordRequestFulfilled();
     toast({
         title: "Request Fulfilled!",
@@ -183,7 +187,7 @@ export default function DashboardPage() {
           />
         </div>
         <div className={`${cardAnimation} lg:col-span-2`} style={{ animationDelay: '200ms' }}>
-          <CommunityStatusCard />
+          <CommunityStatusCard totalShared={communityShared} />
         </div>
         <div className={`${cardAnimation} md:col-span-2 lg:col-span-3 xl:col-span-2`} style={{ animationDelay: '300ms' }}>
           <NeighborListCard />

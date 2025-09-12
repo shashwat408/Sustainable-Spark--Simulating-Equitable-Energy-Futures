@@ -33,11 +33,13 @@ export default function AuthPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex justify-center">
-                <Button asChild className="w-full max-w-xs bg-accent hover:bg-accent/90 text-accent-foreground">
-                  <Link href="/login">
-                    <LogIn className="mr-2" /> Login
-                  </Link>
-                </Button>
+                <div className="hover-animated-border">
+                  <Button asChild className="w-full max-w-xs bg-accent hover:bg-accent/90 text-accent-foreground">
+                    <Link href="/login">
+                      <LogIn className="mr-2" /> Login
+                    </Link>
+                  </Button>
+                </div>
               </CardContent>
             </Card>
 
@@ -49,11 +51,13 @@ export default function AuthPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex justify-center">
-                <Button asChild className="w-full max-w-xs bg-accent hover:bg-accent/90 text-accent-foreground">
-                  <Link href="/signup">
-                    <UserPlus className="mr-2" /> Sign Up
-                  </Link>
-                </Button>
+                <div className="hover-animated-border">
+                  <Button asChild className="w-full max-w-xs bg-accent hover:bg-accent/90 text-accent-foreground">
+                    <Link href="/signup">
+                      <UserPlus className="mr-2" /> Sign Up
+                    </Link>
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           </div>

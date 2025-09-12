@@ -4,25 +4,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { HelpingHand } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
 import type { EnergyRequest } from "@/app/page";
 
 type EnergyRequestsCardProps = {
   requests: EnergyRequest[];
-  onFulfillRequest: (requestId: string) => void;
+  onFulfillRequest: (request: EnergyRequest) => void;
 };
 
 export default function EnergyRequestsCard({ requests, onFulfillRequest }: EnergyRequestsCardProps) {
-    const { toast } = useToast();
-
-    const handleFulfill = (request: EnergyRequest) => {
-        onFulfillRequest(request.id);
-        toast({
-            title: "Request Fulfilled!",
-            description: `You've sent ${request.amount} kWh to ${request.name}. Thank you for sharing!`,
-        });
-    }
-
   return (
     <Card className="md:col-span-2 lg:col-span-3 xl:col-span-2">
       <CardHeader>
@@ -43,7 +32,7 @@ export default function EnergyRequestsCard({ requests, onFulfillRequest }: Energ
                   <p className="text-xs text-muted-foreground">{request.reason}</p>
                 </div>
               </div>
-              <Button size="sm" variant="outline" onClick={() => handleFulfill(request)}>
+              <Button size="sm" variant="outline" onClick={() => onFulfillRequest(request)}>
                 <HelpingHand className="mr-2 h-4 w-4"/> Fulfill
               </Button>
             </li>

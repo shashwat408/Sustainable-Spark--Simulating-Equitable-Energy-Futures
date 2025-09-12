@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
 
 const cardAnimation = 'animate-in fade-in zoom-in-95 duration-500';
 
@@ -32,6 +33,10 @@ export type EnergyRequest = {
   reason: string;
 };
 
+const initialGenerated = 3.1;
+const consumed = 5.2;
+
+
 function DashboardSkeleton() {
   return (
     <div className="container mx-auto p-4 md:p-8">
@@ -53,6 +58,8 @@ export default function DashboardPage() {
   const { user, loading, recordRequestMade, recordRequestFulfilled } = useAuth();
   const [isClient, setIsClient] = useState(false);
   const [requests, setRequests] = useState<EnergyRequest[]>(initialRequests);
+  const [generated, setGenerated] = useState(initialGenerated);
+  const { toast } = useToast();
 
   useEffect(() => {
     setIsClient(true);
@@ -88,10 +95,16 @@ export default function DashboardPage() {
         return currentRequests;
       });
     }, 18000); // Fulfill a request every 18 seconds
+    
+    const generationInterval = setInterval(() => {
+        setGenerated(prevGenerated => prevGenerated + 0.1);
+    }, 3000); // Increase every 3 seconds
+
 
     return () => {
       clearInterval(addRequestInterval);
       clearInterval(fulfillRequestInterval);
+      clearInterval(generationInterval);
     };
   }, [isClient]);
 
@@ -107,10 +120,24 @@ export default function DashboardPage() {
     setRequests(prev => [newRequest, ...prev]);
     recordRequestMade();
   };
+  
+  const balance = Math.round((generated - consumed) * 10) / 10;
 
-  const fulfillRequest = (requestId: string) => {
-    setRequests(prev => prev.filter(req => req.id !== requestId));
+  const fulfillRequest = (request: EnergyRequest) => {
+    if (balance < request.amount) {
+        toast({
+            variant: "destructive",
+            title: "Insufficient Energy",
+            description: `You do not have enough surplus energy to fulfill this request.`,
+        });
+        return;
+    }
+    setRequests(prev => prev.filter(req => req.id !== request.id));
     recordRequestFulfilled();
+    toast({
+        title: "Request Fulfilled!",
+        description: `You've sent ${request.amount} kWh to ${request.name}. Thank you for sharing!`,
+    });
   }
 
   if (!isClient || loading) {
@@ -146,7 +173,12 @@ export default function DashboardPage() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <div className={cardAnimation} style={{ animationDelay: '100ms' }}>
-          <UserStatsCard onAddRequest={addRequest} />
+          <UserStatsCard 
+            onAddRequest={addRequest} 
+            generated={generated}
+            consumed={consumed}
+            balance={balance}
+          />
         </div>
         <div className={`${cardAnimation} lg:col-span-2`} style={{ animationDelay: '200ms' }}>
           <CommunityStatusCard />

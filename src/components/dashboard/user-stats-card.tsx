@@ -14,31 +14,21 @@ const UserEnergyChart = dynamic(() => import("./user-energy-chart"), {
     loading: () => <Skeleton className="h-[100px] w-full" />,
 });
 
-const initialGenerated = 3.1;
-const consumed = 5.2;
-
 type UserStatsCardProps = {
     onAddRequest: (amount: number, reason: string) => void;
+    generated: number;
+    consumed: number;
+    balance: number;
 };
 
-export default function UserStatsCard({ onAddRequest }: UserStatsCardProps) {
+export default function UserStatsCard({ onAddRequest, generated, consumed, balance }: UserStatsCardProps) {
     const [isRequestDialogOpen, setIsRequestDialogOpen] = useState(false);
-    const [generated, setGenerated] = useState(initialGenerated);
     const [isClient, setIsClient] = useState(false);
 
     useEffect(() => {
       setIsClient(true);
     }, []);
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setGenerated(prevGenerated => prevGenerated + 0.1);
-        }, 3000); // Increase every 3 seconds
-
-        return () => clearInterval(interval);
-    }, []);
-
-    const balance = Math.round((generated - consumed) * 10) / 10;
     const balanceIsPositive = balance >= 0;
 
     return (

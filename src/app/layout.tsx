@@ -5,6 +5,7 @@ import { Header } from '@/components/header';
 import { Toaster } from "@/components/ui/toaster";
 import { Footer } from '@/components/footer';
 import { Inter } from 'next/font/google';
+import { ThemeProvider } from '@/components/theme-provider';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -21,14 +22,21 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} font-body antialiased min-h-screen flex flex-col`}>
-        <Providers>
-          <Header />
-          <main className="flex-grow">
-            {children}
-          </main>
-          <Toaster />
-          <Footer />
-        </Providers>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Providers>
+            <Header />
+            <main className="flex-grow">
+              {children}
+            </main>
+            <Toaster />
+            <Footer />
+          </Providers>
+        </ThemeProvider>
       </body>
     </html>
   );

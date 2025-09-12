@@ -25,17 +25,18 @@ type Neighbor = {
   consumed: number;
 };
 
-// Mock user's stats for calculating surplus
-const userGenerated = 3.1;
-const userConsumed = 1.0;
-
-
 export default function NeighborListCard() {
+  const { user } = useAuth();
   const [neighbors, setNeighbors] = useState<Neighbor[]>(initialNeighbors);
   const [selectedNeighbor, setSelectedNeighbor] = useState<Neighbor | null>(null);
-  const [userBalance, setUserBalance] = useState(userGenerated - userConsumed);
+  const [userBalance, setUserBalance] = useState(0);
 
   useEffect(() => {
+    // This is a mock effect. In a real app, this data would come from the useAuth hook or an API.
+    const userGenerated = 3.1;
+    const userConsumed = 1.0;
+    setUserBalance(userGenerated - userConsumed);
+
     const interval = setInterval(() => {
       setNeighbors(currentNeighbors =>
         currentNeighbors.map(neighbor => ({
@@ -109,12 +110,13 @@ export default function NeighborListCard() {
           </Table>
         </CardContent>
       </Card>
-      {selectedNeighbor && (
+      {selectedNeighbor && user && (
         <ShareEnergyDialog
           neighbor={getNeighborWithBalance(selectedNeighbor)}
           isOpen={!!selectedNeighbor}
           onClose={() => setSelectedNeighbor(null)}
           userBalance={userBalance}
+          userName={user.name}
         />
       )}
     </>

@@ -30,14 +30,15 @@ type ShareEnergyDialogProps = {
   isOpen: boolean;
   onClose: () => void;
   userBalance: number;
+  userName: string;
 };
 
 const DEFAULT_KWH_TO_RUPEE_RATE = 8; // Assuming 1 kWh = ₹8
 
-export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance }: ShareEnergyDialogProps) {
+export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance, userName }: ShareEnergyDialogProps) {
   const [amount, setAmount] = useState(1);
   const [kwhRate, setKwhRate] = useState(DEFAULT_KWH_TO_RUPEE_RATE);
-  const { user, recordEnergyShare } = useAuth();
+  const { recordEnergyShare } = useAuth();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -88,7 +89,7 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance }: Sh
         <div className="grid gap-4 py-4">
           <div className="flex items-center justify-center gap-4">
             <div className="text-center">
-                <p className="font-bold text-lg">{user?.name || 'You'}</p>
+                <p className="font-bold text-lg">{userName || 'You'}</p>
                 <p className="text-sm text-primary">Surplus: {userBalance.toFixed(1)} kWh</p>
             </div>
             <ArrowRight className="h-6 w-6 text-primary"/>

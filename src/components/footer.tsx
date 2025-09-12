@@ -16,12 +16,14 @@ export function Footer() {
     <>
       <footer className="w-full border-t bg-background">
         <TooltipProvider>
-          <div className="container mx-auto px-4 py-4 flex flex-row items-center justify-center gap-4">
-            <p className="text-sm text-muted-foreground text-center sm:text-left sm:max-w-lg">
-              It's a simulator that models solar energy sharing among neighborhood homes, with interactive controls, visual dashboards, and real-time energy flow tracking.
-            </p>
+          <div className="container mx-auto px-4 py-4 flex items-center justify-center gap-4">
+            {!user && (
+              <p className="text-sm text-muted-foreground text-center max-w-lg">
+                It's a simulator that models solar energy sharing among neighborhood homes, with interactive controls, visual dashboards, and real-time energy flow tracking.
+              </p>
+            )}
             {user && (
-              <div className="flex-grow flex items-center justify-center space-x-4 md:space-x-6">
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
                 <div className="flex items-center">
                   <Zap className="h-5 w-5 mr-2 text-primary" />
                   <div>

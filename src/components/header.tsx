@@ -28,6 +28,10 @@ export function Header() {
     router.push('/profile');
   };
 
+  const handleHomeClick = () => {
+    window.location.href = '/';
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <TooltipProvider>
@@ -104,7 +108,7 @@ export function Header() {
             <ThemeToggle />
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" onClick={() => router.push('/')}>
+                <Button variant="ghost" size="icon" onClick={handleHomeClick}>
                   <Home className="h-5 w-5" />
                   <span className="sr-only">Home</span>
                 </Button>

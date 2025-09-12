@@ -72,7 +72,7 @@ export function Header() {
 
           {!user && (
             <p className='text-sm font-bold tracking-widest text-primary-foreground hidden md:block'>
-              A FUTURISTIC PLATFORM FOR ENERGY
+              It’s going to share energy digitalized
             </p>
           )}
 

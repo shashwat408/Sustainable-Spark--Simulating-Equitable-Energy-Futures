@@ -128,7 +128,7 @@ export function Header() {
                 <Button variant="ghost" asChild>
                   <Link href="/login">Login</Link>
                 </Button>
-                <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                <Button variant="ghost" asChild>
                   <Link href="/signup">Sign Up</Link>
                 </Button>
               </div>

@@ -62,8 +62,8 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance, user
     if (amount > userBalance) {
       toast({
         variant: "destructive",
-        title: "Insufficient Surplus",
-        description: `You only have ${userBalance.toFixed(1)} kWh of surplus energy to share.`,
+        title: "Insufficient Energy",
+        description: `You do not have enough surplus energy to share. You only have ${userBalance.toFixed(1)} kWh available.`,
       });
       return;
     }

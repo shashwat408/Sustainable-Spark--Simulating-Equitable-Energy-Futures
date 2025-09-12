@@ -96,7 +96,7 @@ export function Header() {
                 <Button variant="ghost" asChild>
                   <Link href="/login">Login</Link>
                 </Button>
-                <Button asChild>
+                <Button variant="ghost" asChild>
                   <Link href="/signup">Sign Up</Link>
                 </Button>
               </div>

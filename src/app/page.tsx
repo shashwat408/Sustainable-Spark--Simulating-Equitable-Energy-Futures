@@ -34,7 +34,7 @@ export type EnergyRequest = {
 };
 
 const initialGenerated = 3.1;
-const consumed = 5.2;
+const initialConsumed = 5.2;
 
 
 function DashboardSkeleton() {
@@ -59,6 +59,7 @@ export default function DashboardPage() {
   const [isClient, setIsClient] = useState(false);
   const [requests, setRequests] = useState<EnergyRequest[]>(initialRequests);
   const [generated, setGenerated] = useState(initialGenerated);
+  const [consumed, setConsumed] = useState(initialConsumed);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -133,6 +134,7 @@ export default function DashboardPage() {
         return;
     }
     setRequests(prev => prev.filter(req => req.id !== request.id));
+    setConsumed(prev => prev + request.amount);
     recordRequestFulfilled();
     toast({
         title: "Request Fulfilled!",

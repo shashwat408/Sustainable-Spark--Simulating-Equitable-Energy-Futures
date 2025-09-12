@@ -29,7 +29,7 @@ export function Header() {
   };
 
   const handleHomeClick = () => {
-    window.location.href = '/';
+    router.push('/');
   };
 
   return (

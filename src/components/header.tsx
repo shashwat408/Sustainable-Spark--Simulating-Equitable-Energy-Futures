@@ -47,6 +47,7 @@ export function Header() {
       <nav className="flex items-center space-x-2">
         <Skeleton className="h-8 w-8 rounded-full" />
         <ThemeToggle />
+         <Skeleton className="h-8 w-8" />
       </nav>
     </div>
   );
@@ -80,17 +81,6 @@ export function Header() {
           <nav className="flex items-center space-x-2">
             {user ? (
               <>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button variant="ghost" size="icon" onClick={() => router.push('/')}>
-                      <Home className="h-5 w-5" />
-                      <span className="sr-only">Home</span>
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>Home</p>
-                  </TooltipContent>
-                </Tooltip>
                 <DropdownMenu>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -144,6 +134,17 @@ export function Header() {
               </div>
             )}
             <ThemeToggle />
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="ghost" size="icon" onClick={() => router.push('/')}>
+                  <Home className="h-5 w-5" />
+                  <span className="sr-only">Home</span>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Home</p>
+              </TooltipContent>
+            </Tooltip>
           </nav>
         </div>
       </TooltipProvider>

@@ -52,10 +52,8 @@ export function LoginForm() {
 
   return (
     <Card className="w-full max-w-sm bg-card/80 backdrop-blur-sm border-primary/20">
-      <CardHeader className="text-center">
-        <div className="flex justify-center items-center mb-4">
-            <Logo className="h-12 w-12 text-primary"/>
-        </div>
+      <CardHeader className="items-center text-center">
+        <Logo className="h-12 w-12 text-primary mb-4"/>
         <CardTitle className="text-2xl">Welcome Back</CardTitle>
         <CardDescription>Sign in to your Sustainable Spark account.</CardDescription>
       </CardHeader>

@@ -26,7 +26,7 @@ export default function RootLayout({
           <Image
             src="/watermark.png"
             alt="Watermark"
-            layout="fill"
+            fill={true}
             objectFit="cover"
             quality={100}
           />

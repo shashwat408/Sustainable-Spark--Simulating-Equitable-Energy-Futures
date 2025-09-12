@@ -86,7 +86,7 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance, user
             You have a surplus of {userBalance.toFixed(1)} kWh. You can set your own rate per kWh.
           </DialogDescription>
         </DialogHeader>
-        <div className="grid gap-4 py-4">
+        <div className="space-y-4 py-4">
           <div className="flex items-center justify-center gap-4">
             <div className="text-center">
                 <p className="font-bold text-lg">{userName || 'You'}</p>

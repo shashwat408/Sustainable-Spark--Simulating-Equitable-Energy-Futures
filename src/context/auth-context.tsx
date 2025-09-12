@@ -9,6 +9,7 @@ type User = {
   id: string;
   name: string;
   email: string;
+  profileImage?: string;
   totalEnergyShared?: number;
   totalEarnings?: number;
   requestsMade?: number;
@@ -21,6 +22,7 @@ type AuthContextType = {
   signup: (name: string, email: string) => void;
   logout: () => void;
   updateUser: (name: string) => void;
+  updateProfileImage: (dataUrl: string) => void;
   recordEnergyShare: (amount: number, earnings: number) => void;
   recordRequestMade: () => void;
   recordRequestFulfilled: () => void;
@@ -105,7 +107,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const newUser: User = { 
       id: Date.now().toString(), 
       name, 
-      email, 
+      email,
+      profileImage: '',
       totalEnergyShared: 0, 
       totalEarnings: 0,
       requestsMade: 0,
@@ -133,69 +136,57 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
   };
 
-  const updateUser = (name: string) => {
-    if (!user) return;
-
-    const updatedUser = { ...user, name };
-    setUser(updatedUser);
+  const updateUserInStorage = (updatedUser: User) => {
     localStorage.setItem('sustainable-spark-user', JSON.stringify(updatedUser));
-
-    // Update the user in the registered users list as well
     const registeredUsers = getRegisteredUsers();
-    const userIndex = registeredUsers.findIndex(u => u.id === user.id);
+    const userIndex = registeredUsers.findIndex(u => u.id === updatedUser.id);
     if (userIndex !== -1) {
       registeredUsers[userIndex] = updatedUser;
       setRegisteredUsers(registeredUsers);
     }
   };
 
+  const updateUser = (name: string) => {
+    if (!user) return;
+    const updatedUser = { ...user, name };
+    setUser(updatedUser);
+    updateUserInStorage(updatedUser);
+  };
+
+  const updateProfileImage = (dataUrl: string) => {
+    if (!user) return;
+    const updatedUser = { ...user, profileImage: dataUrl };
+    setUser(updatedUser);
+    updateUserInStorage(updatedUser);
+  };
+
   const recordEnergyShare = (amount: number, earnings: number) => {
     if (!user) return;
-
     const updatedUser: User = {
       ...user,
       totalEnergyShared: (user.totalEnergyShared || 0) + amount,
       totalEarnings: (user.totalEarnings || 0) + earnings,
     };
     setUser(updatedUser);
-    localStorage.setItem('sustainable-spark-user', JSON.stringify(updatedUser));
-
-    const registeredUsers = getRegisteredUsers();
-    const userIndex = registeredUsers.findIndex(u => u.id === user.id);
-    if (userIndex !== -1) {
-      registeredUsers[userIndex] = updatedUser;
-      setRegisteredUsers(registeredUsers);
-    }
+    updateUserInStorage(updatedUser);
   };
 
   const recordRequestMade = () => {
     if (!user) return;
     const updatedUser: User = { ...user, requestsMade: (user.requestsMade || 0) + 1 };
     setUser(updatedUser);
-    localStorage.setItem('sustainable-spark-user', JSON.stringify(updatedUser));
-    const registeredUsers = getRegisteredUsers();
-    const userIndex = registeredUsers.findIndex(u => u.id === user.id);
-    if (userIndex !== -1) {
-      registeredUsers[userIndex] = updatedUser;
-      setRegisteredUsers(registeredUsers);
-    }
+    updateUserInStorage(updatedUser);
   };
 
   const recordRequestFulfilled = () => {
     if (!user) return;
     const updatedUser: User = { ...user, requestsFulfilled: (user.requestsFulfilled || 0) + 1 };
     setUser(updatedUser);
-    localStorage.setItem('sustainable-spark-user', JSON.stringify(updatedUser));
-    const registeredUsers = getRegisteredUsers();
-    const userIndex = registeredUsers.findIndex(u => u.id === user.id);
-    if (userIndex !== -1) {
-      registeredUsers[userIndex] = updatedUser;
-      setRegisteredUsers(registeredUsers);
-    }
+    updateUserInStorage(updatedUser);
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout, updateUser, recordEnergyShare, recordRequestMade, recordRequestFulfilled, loading }}>
+    <AuthContext.Provider value={{ user, login, signup, logout, updateUser, updateProfileImage, recordEnergyShare, recordRequestMade, recordRequestFulfilled, loading }}>
       {children}
     </AuthContext.Provider>
   );

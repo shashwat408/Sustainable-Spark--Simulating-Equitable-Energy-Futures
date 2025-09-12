@@ -66,7 +66,7 @@
 
 @layer components {
     .animated-border-button {
-        @apply relative inline-flex items-center justify-center p-0.5 overflow-hidden rounded-md;
+        @apply relative inline-flex items-center justify-center p-0.5 overflow-hidden;
     }
     .animated-border-button::before {
         content: '';
@@ -91,7 +91,7 @@
     }
 
     .hover-animated-border {
-        @apply relative inline-flex items-center justify-center p-0.5 overflow-hidden rounded-md;
+        @apply relative inline-flex items-center justify-center p-0.5 overflow-hidden;
     }
     .hover-animated-border::before {
         content: '';

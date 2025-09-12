@@ -160,8 +160,8 @@ export default function DashboardPage() {
           It's a simulator that models solar energy sharing among neighborhood homes, with interactive controls, visual dashboards, and real-time energy flow tracking.
         </p>
         <div className="flex gap-4">
-          <div className="animated-border-button">
-            <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground rounded-full">
+          <div className="animated-border-button rounded-full">
+            <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
               <Link href="/auth">Get Started <ArrowRight className="ml-2 h-5 w-5" /></Link>
             </Button>
           </div>

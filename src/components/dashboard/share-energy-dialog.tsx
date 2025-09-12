@@ -31,11 +31,12 @@ type ShareEnergyDialogProps = {
   onClose: () => void;
   userBalance: number;
   userName: string;
+  onShare: (amount: number) => void;
 };
 
 const DEFAULT_KWH_TO_RUPEE_RATE = 8; // Assuming 1 kWh = ₹8
 
-export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance, userName }: ShareEnergyDialogProps) {
+export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance, userName, onShare }: ShareEnergyDialogProps) {
   const [amount, setAmount] = useState(1);
   const [rate, setRate] = useState(DEFAULT_KWH_TO_RUPEE_RATE);
   const { recordEnergyShare } = useAuth();
@@ -69,6 +70,7 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance, user
     }
 
     recordEnergyShare(amount, amountInRupees);
+    onShare(amount);
 
     toast({
       title: "Energy Shared!",

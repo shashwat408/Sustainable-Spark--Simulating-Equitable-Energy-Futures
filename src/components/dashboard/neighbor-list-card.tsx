@@ -31,10 +31,9 @@ export default function NeighborListCard() {
   const [selectedNeighbor, setSelectedNeighbor] = useState<Neighbor | null>(null);
   const [userBalance, setUserBalance] = useState(0);
   const [userGenerated, setUserGenerated] = useState(3.1);
+  const [userConsumed, setUserConsumed] = useState(5.2);
 
   useEffect(() => {
-    // This is a mock effect. In a real app, this data would come from the useAuth hook or an API.
-    const userConsumed = 1.0;
     setUserBalance(userGenerated - userConsumed);
 
     const interval = setInterval(() => {
@@ -45,18 +44,25 @@ export default function NeighborListCard() {
           consumed: neighbor.consumed + Math.random() * 0.15,
         }))
       );
-      // Also update user balance for demonstration
-      setUserBalance(prev => prev + Math.random() * 0.1 - 0.05);
       setUserGenerated(prev => prev + 0.1);
-    }, 3000); // Update every 3 seconds
+    }, 3000);
 
     return () => clearInterval(interval);
-  }, [userGenerated]);
+  }, []);
+
+  useEffect(() => {
+    setUserBalance(userGenerated - userConsumed);
+  }, [userGenerated, userConsumed]);
 
   const getNeighborWithBalance = (neighbor: Neighbor) => {
     const balance = neighbor.generated - neighbor.consumed;
     const status = balance >= 0 ? 'Surplus' : 'Deficit';
     return { ...neighbor, balance, status };
+  };
+
+  const handleShareEnergy = (amount: number) => {
+    setUserConsumed(prev => prev + amount);
+    // In a real app, you would also update the neighbor's stats
   };
 
   return (
@@ -118,6 +124,7 @@ export default function NeighborListCard() {
           onClose={() => setSelectedNeighbor(null)}
           userBalance={userBalance}
           userName={user.name}
+          onShare={handleShareEnergy}
         />
       )}
     </>

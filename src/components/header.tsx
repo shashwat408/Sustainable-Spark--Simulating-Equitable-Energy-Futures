@@ -19,7 +19,6 @@ import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { LifeBuoy, LogOut, User as UserIcon, Home } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from './ui/tooltip';
-import { Skeleton } from './ui/skeleton';
 
 export function Header() {
   const { user, loading, logout } = useAuth();
@@ -30,34 +29,13 @@ export function Header() {
     setIsClient(true);
   }, []);
 
-
   const handleProfileClick = () => {
     router.push('/profile');
   };
 
-  const HeaderSkeleton = () => (
-    <div className="container flex h-16 items-center">
-      <Link href="/" className="mr-auto flex items-center space-x-2">
-        <Logo className="h-8 w-8 text-primary" />
-        <span className="font-bold hidden sm:inline-block text-lg">
-          Sustainable Spark
-        </span>
-      </Link>
-      <div className="flex-1" />
-      <nav className="flex items-center space-x-2">
-        <Skeleton className="h-8 w-8 rounded-full" />
-        <ThemeToggle />
-         <Skeleton className="h-8 w-8" />
-      </nav>
-    </div>
-  );
-
-  if (!isClient || loading) {
-    return (
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <HeaderSkeleton />
-      </header>
-    );
+  if (!isClient) {
+    // Return a placeholder or null on the server to prevent hydration mismatch
+    return null;
   }
 
   return (
@@ -128,7 +106,7 @@ export function Header() {
                 <Button variant="ghost" asChild>
                   <Link href="/login">Login</Link>
                 </Button>
-                <Button variant="ghost" asChild>
+                <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
                   <Link href="/signup">Sign Up</Link>
                 </Button>
               </div>

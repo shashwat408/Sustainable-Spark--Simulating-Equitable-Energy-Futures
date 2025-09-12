@@ -120,7 +120,7 @@ export default function DashboardPage() {
   if (!user) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] text-center p-4">
-        <h1 className="text-4xl md:text-6xl font-bold text-primary mb-4">
+        <h1 className="text-4xl md:text-6xl font-bold mb-4 text-gradient-shimmer">
           Welcome to Sustainable Spark
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl">

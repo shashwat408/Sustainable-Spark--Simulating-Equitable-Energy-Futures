@@ -16,7 +16,7 @@ export function Footer() {
     <>
       <footer className="w-full border-t bg-background">
         <TooltipProvider>
-          <div className="container mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="container mx-auto px-4 py-4 flex flex-row items-center justify-center gap-4">
             <p className="text-sm text-muted-foreground text-center sm:text-left sm:max-w-lg">
               It's a simulator that models solar energy sharing among neighborhood homes, with interactive controls, visual dashboards, and real-time energy flow tracking.
             </p>

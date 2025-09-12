@@ -161,7 +161,7 @@ export default function DashboardPage() {
         </p>
         <div className="flex gap-4">
           <div className="animated-border-button">
-            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground rounded-full">
+            <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground rounded-full">
               <Link href="/auth">Get Started <ArrowRight className="ml-2 h-5 w-5" /></Link>
             </Button>
           </div>

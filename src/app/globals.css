@@ -66,19 +66,16 @@
 
 @layer components {
     .animated-border-button {
-        @apply relative inline-flex overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50;
+        @apply relative inline-flex items-center justify-center p-0.5 overflow-hidden rounded-full;
     }
     .animated-border-button::before {
         content: '';
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 105%;
-        height: 105%;
+        width: 200%;
+        height: 200%;
         @apply animate-border-spin;
         background: conic-gradient(
-            from 0deg,
+            from 180deg at 50% 50%,
             #8a2be2,
             #4169e1,
             #00ffff,

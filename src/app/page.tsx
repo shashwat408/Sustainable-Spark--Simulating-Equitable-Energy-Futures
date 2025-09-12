@@ -139,7 +139,7 @@ export default function DashboardPage() {
     <div className="container mx-auto p-4 md:p-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight">
-          Welcome back, {user.name}!
+          Welcome, {user.name}!
         </h1>
         <p className="text-muted-foreground">Here's what's happening in your energy grid today.</p>
       </div>

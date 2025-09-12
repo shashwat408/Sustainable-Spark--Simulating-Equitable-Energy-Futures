@@ -73,7 +73,6 @@
         position: absolute;
         width: 200%;
         height: 200%;
-        @apply animate-border-spin;
         background: conic-gradient(
             from 180deg at 50% 50%,
             #8a2be2,
@@ -85,6 +84,7 @@
             #ff0000,
             #8a2be2
         );
+        @apply animate-border-shimmer;
     }
     .animated-border-button > * {
         @apply relative z-10;
@@ -112,7 +112,7 @@
         @apply opacity-0 transition-opacity duration-300;
     }
     .hover-animated-border:hover::before {
-      @apply opacity-100 animate-border-spin;
+      @apply opacity-100 animate-border-shimmer;
     }
     .hover-animated-border > * {
         @apply relative z-10;

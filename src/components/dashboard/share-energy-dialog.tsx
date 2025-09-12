@@ -37,18 +37,16 @@ const DEFAULT_KWH_TO_RUPEE_RATE = 8; // Assuming 1 kWh = ₹8
 
 export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance, userName }: ShareEnergyDialogProps) {
   const [amount, setAmount] = useState(1);
-  const [kwhRate, setKwhRate] = useState(DEFAULT_KWH_TO_RUPEE_RATE);
   const { recordEnergyShare } = useAuth();
   const { toast } = useToast();
 
   useEffect(() => {
     if (isOpen) {
       setAmount(1);
-      setKwhRate(DEFAULT_KWH_TO_RUPEE_RATE);
     }
   }, [isOpen]);
 
-  const amountInRupees = amount * kwhRate;
+  const amountInRupees = amount * DEFAULT_KWH_TO_RUPEE_RATE;
 
   const handleShare = () => {
     if (amount <= 0) {
@@ -83,7 +81,7 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance, user
         <DialogHeader>
           <DialogTitle>Share Energy with {neighbor.name}</DialogTitle>
           <DialogDescription>
-            You have a surplus of {userBalance.toFixed(1)} kWh. Enter the amount and rate you'd like to share at.
+            You have a surplus of {userBalance.toFixed(1)} kWh. The current rate is a fixed ₹{DEFAULT_KWH_TO_RUPEE_RATE}/kWh.
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
@@ -113,20 +111,6 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance, user
               min="0.1"
               step="0.1"
               max={userBalance.toFixed(1)}
-            />
-          </div>
-           <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="rate" className="text-right">
-              Rate (₹/kWh)
-            </Label>
-            <Input
-              id="rate"
-              type="number"
-              value={kwhRate}
-              onChange={(e) => setKwhRate(Number(e.target.value))}
-              className="col-span-3"
-              min="1"
-              step="0.5"
             />
           </div>
           <div className="text-right col-span-4 pr-1 -mt-2">

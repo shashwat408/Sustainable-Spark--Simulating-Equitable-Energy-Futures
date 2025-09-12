@@ -113,7 +113,7 @@ export function ShareEnergyDialog({ neighbor, isOpen, onClose, userBalance, user
               max={userBalance.toFixed(1)}
             />
           </div>
-          <div className="text-right col-span-4 pr-1 -mt-2">
+          <div className="text-right col-span-4 pr-1 mt-1">
             <p className="text-sm text-muted-foreground flex items-center justify-end">
                 You will earn: <IndianRupee className="h-4 w-4 mx-1"/> {amountInRupees.toFixed(2)}
             </p>

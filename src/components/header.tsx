@@ -23,20 +23,10 @@ import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from './ui/t
 export function Header() {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   const handleProfileClick = () => {
     router.push('/profile');
   };
-
-  if (!isClient) {
-    // Return a placeholder or null on the server to prevent hydration mismatch
-    return null;
-  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -106,7 +96,7 @@ export function Header() {
                 <Button variant="ghost" asChild>
                   <Link href="/login">Login</Link>
                 </Button>
-                <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                <Button variant="ghost" asChild>
                   <Link href="/signup">Sign Up</Link>
                 </Button>
               </div>

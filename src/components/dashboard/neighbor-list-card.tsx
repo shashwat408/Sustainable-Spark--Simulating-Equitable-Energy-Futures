@@ -30,10 +30,10 @@ export default function NeighborListCard() {
   const [neighbors, setNeighbors] = useState<Neighbor[]>(initialNeighbors);
   const [selectedNeighbor, setSelectedNeighbor] = useState<Neighbor | null>(null);
   const [userBalance, setUserBalance] = useState(0);
+  const [userGenerated, setUserGenerated] = useState(3.1);
 
   useEffect(() => {
     // This is a mock effect. In a real app, this data would come from the useAuth hook or an API.
-    const userGenerated = 3.1;
     const userConsumed = 1.0;
     setUserBalance(userGenerated - userConsumed);
 
@@ -47,10 +47,11 @@ export default function NeighborListCard() {
       );
       // Also update user balance for demonstration
       setUserBalance(prev => prev + Math.random() * 0.1 - 0.05);
+      setUserGenerated(prev => prev + 0.1);
     }, 3000); // Update every 3 seconds
 
     return () => clearInterval(interval);
-  }, []);
+  }, [userGenerated]);
 
   const getNeighborWithBalance = (neighbor: Neighbor) => {
     const balance = neighbor.generated - neighbor.consumed;

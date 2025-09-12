@@ -45,7 +45,7 @@ export function Header() {
 
           {!user && (
             <p className='text-sm font-bold tracking-widest text-primary-foreground hidden md:block'>
-              It’s going to share energy digitalized
+              Sustainable Spark going to share energy digital platform
             </p>
           )}
 

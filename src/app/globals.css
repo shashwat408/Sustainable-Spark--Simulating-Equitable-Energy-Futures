@@ -63,3 +63,33 @@
     @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary-foreground to-primary bg-[length:200%_auto] animate-shimmer;
   }
 }
+
+@layer components {
+    .animated-border-button {
+        @apply relative inline-flex overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50;
+    }
+    .animated-border-button::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 105%;
+        height: 105%;
+        @apply animate-border-spin;
+        background: conic-gradient(
+            from 0deg,
+            #8a2be2,
+            #4169e1,
+            #00ffff,
+            #32cd32,
+            #ffff00,
+            #ff8c00,
+            #ff0000,
+            #8a2be2
+        );
+    }
+    .animated-border-button > * {
+        @apply relative z-10;
+    }
+}

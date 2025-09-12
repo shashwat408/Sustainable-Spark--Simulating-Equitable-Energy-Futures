@@ -38,9 +38,6 @@ export function Header() {
         <div className="container flex h-16 items-center">
           <Link href="/" className="mr-auto flex items-center space-x-2">
             <Logo className="h-8 w-8 text-primary" />
-            <span className="font-bold hidden sm:inline-block text-lg">
-              Sustainable Spark
-            </span>
           </Link>
 
           {!user && (

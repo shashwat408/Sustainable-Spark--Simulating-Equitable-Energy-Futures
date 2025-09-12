@@ -19,7 +19,7 @@ export function Footer() {
           <div className="container mx-auto px-4 py-4 flex items-center justify-between gap-4">
             <div className="flex-grow">
               {!user && (
-                <p className="text-sm text-muted-foreground max-w-lg">
+                <p className="text-sm text-muted-foreground whitespace-nowrap">
                   A simulator for modeling solar energy sharing among neighborhood homes, with interactive controls, visual dashboards, and real-time energy flow tracking.
                 </p>
               )}

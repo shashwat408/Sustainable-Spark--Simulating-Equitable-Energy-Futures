@@ -41,7 +41,7 @@ export function Header() {
           </Link>
 
           {!user && (
-            <p className='text-sm font-bold tracking-widest text-primary-foreground hidden md:block'>
+            <p className='text-lg font-bold tracking-widest text-primary-foreground hidden md:block'>
               Sustainable Spark going to share energy digital platform
             </p>
           )}

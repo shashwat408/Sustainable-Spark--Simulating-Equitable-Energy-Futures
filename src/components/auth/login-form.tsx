@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -50,7 +51,7 @@ export function LoginForm() {
   }
 
   return (
-    <Card className="w-full max-w-sm">
+    <Card className="w-full max-w-sm bg-card/80 backdrop-blur-sm border-primary/20">
       <CardHeader className="text-center">
         <div className="flex justify-center items-center mb-4">
             <Logo className="h-12 w-12 text-primary"/>
@@ -87,26 +88,13 @@ export function LoginForm() {
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
               Sign In
             </Button>
           </form>
         </Form>
-        <p className="px-8 text-center text-sm text-muted-foreground mt-6">
-          It’s going to share energy digitalized
-        </p>
       </CardContent>
-      <CardFooter className="flex flex-col space-y-2">
-        <div className="relative w-full">
-          <div className="absolute inset-0 flex items-center">
-            <span className="w-full border-t" />
-          </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-card px-2 text-muted-foreground">
-              Or
-            </span>
-          </div>
-        </div>
+      <CardFooter className="flex justify-center">
         <p className="text-sm text-muted-foreground">
           Don't have an account?{' '}
           <Button variant="link" asChild className="p-0 h-auto">

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -54,7 +55,7 @@ export function SignupForm() {
   }
 
   return (
-    <Card className="w-full max-w-sm">
+    <Card className="w-full max-w-sm bg-card/80 backdrop-blur-sm border-primary/20">
       <CardHeader className="text-center">
         <div className="flex justify-center items-center mb-4">
             <Logo className="h-12 w-12 text-primary"/>
@@ -104,7 +105,7 @@ export function SignupForm() {
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
               Create Account
             </Button>
           </form>

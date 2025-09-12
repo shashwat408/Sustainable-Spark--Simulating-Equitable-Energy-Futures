@@ -12,56 +12,54 @@ export function Footer() {
   const { user } = useAuth();
   const [isAboutDialogOpen, setIsAboutDialogOpen] = useState(false);
 
-  if (!user) {
-    return null;
-  }
-
   return (
     <>
       <footer className="w-full border-t bg-background">
         <TooltipProvider>
           <div className="container py-4 flex items-center justify-between flex-wrap gap-4">
             <p className="text-sm text-muted-foreground hidden sm:block">
-              &copy; {new Date().getFullYear()} Sustainable Spark. All rights reserved.
+            It's a simulator that models solar energy sharing among neighborhood homes, with interactive controls, visual dashboards, and real-time energy flow tracking.
             </p>
-            <div className="flex items-center space-x-4 md:space-x-6">
-              <div className="flex items-center">
-                <Zap className="h-5 w-5 mr-2 text-primary" />
-                <div>
-                  <p className="text-xs text-muted-foreground">Energy Shared</p>
-                  <p className="font-bold">
-                    {(user.totalEnergyShared || 0).toFixed(2)} kWh
-                  </p>
+            {user && (
+              <div className="flex items-center space-x-4 md:space-x-6">
+                <div className="flex items-center">
+                  <Zap className="h-5 w-5 mr-2 text-primary" />
+                  <div>
+                    <p className="text-xs text-muted-foreground">Energy Shared</p>
+                    <p className="font-bold">
+                      {(user.totalEnergyShared || 0).toFixed(2)} kWh
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center">
+                  <IndianRupee className="h-5 w-5 mr-2 text-green-500" />
+                  <div>
+                    <p className="text-xs text-muted-foreground">Earnings</p>
+                    <p className="font-bold">
+                      ₹{(user.totalEarnings || 0).toFixed(2)}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center">
+                  <ShieldQuestion className="h-5 w-5 mr-2 text-yellow-500" />
+                  <div>
+                    <p className="text-xs text-muted-foreground">Requests Made</p>
+                    <p className="font-bold">
+                      {user.requestsMade || 0}
+                    </p>
+                  </div>
+                </div>
+                 <div className="flex items-center">
+                  <Handshake className="h-5 w-5 mr-2 text-teal-500" />
+                  <div>
+                    <p className="text-xs text-muted-foreground">Requests Fulfilled</p>
+                    <p className="font-bold">
+                      {user.requestsFulfilled || 0}
+                    </p>
+                  </div>
                 </div>
               </div>
-              <div className="flex items-center">
-                <IndianRupee className="h-5 w-5 mr-2 text-green-500" />
-                <div>
-                  <p className="text-xs text-muted-foreground">Earnings</p>
-                  <p className="font-bold">
-                    ₹{(user.totalEarnings || 0).toFixed(2)}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center">
-                <ShieldQuestion className="h-5 w-5 mr-2 text-yellow-500" />
-                <div>
-                  <p className="text-xs text-muted-foreground">Requests Made</p>
-                  <p className="font-bold">
-                    {user.requestsMade || 0}
-                  </p>
-                </div>
-              </div>
-               <div className="flex items-center">
-                <Handshake className="h-5 w-5 mr-2 text-teal-500" />
-                <div>
-                  <p className="text-xs text-muted-foreground">Requests Fulfilled</p>
-                  <p className="font-bold">
-                    {user.requestsFulfilled || 0}
-                  </p>
-                </div>
-              </div>
-            </div>
+            )}
              <Tooltip>
               <TooltipTrigger asChild>
                   <Button variant="ghost" size="icon" onClick={() => setIsAboutDialogOpen(true)}>

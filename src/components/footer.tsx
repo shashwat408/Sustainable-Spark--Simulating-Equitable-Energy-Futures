@@ -24,7 +24,7 @@ export function Footer() {
                 </p>
               )}
               {user && (
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                <div className="flex flex-nowrap items-center gap-x-6 gap-y-2">
                   <div className="flex items-center">
                     <Zap className="h-5 w-5 mr-2 text-primary" />
                     <div>

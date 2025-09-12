@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -88,7 +89,7 @@ export default function UserStatsCard({ onAddRequest }: UserStatsCardProps) {
                     )}
                 </CardContent>
             </Card>
-            {!balanceIsPositive && (
+            {isClient && !balanceIsPositive && (
                 <RequestEnergyDialog 
                     isOpen={isRequestDialogOpen}
                     onClose={() => setIsRequestDialogOpen(false)}
